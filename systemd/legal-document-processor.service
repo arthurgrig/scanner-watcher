@@ -1,0 +1,48 @@
+[Unit]
+Description=Legal Document Processor Daemon
+Documentation=https://github.com/your-org/legal-document-processor
+After=network.target
+Wants=network.target
+
+[Service]
+Type=forking
+User=legal-processor
+Group=legal-processor
+WorkingDirectory=/opt/legal-document-processor
+ExecStart=/opt/legal-document-processor/venv/bin/python -m legal_document_processor.main start --detach
+ExecStop=/opt/legal-document-processor/venv/bin/python -m legal_document_processor.main stop
+ExecReload=/bin/kill -HUP $MAINPID
+PIDFile=/tmp/legal_doc_processor.pid
+TimeoutStartSec=30
+TimeoutStopSec=30
+Restart=always
+RestartSec=10
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/legal-document-processor /var/run/legal-document-processor /opt/legal-document-processor/data
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictNamespaces=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+# Environment variables
+Environment=PYTHONPATH=/opt/legal-document-processor
+EnvironmentFile=-/etc/legal-document-processor/environment
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=legal-document-processor
+
+[Install]
+WantedBy=multi-user.target

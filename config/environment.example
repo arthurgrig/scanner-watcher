@@ -1,0 +1,94 @@
+# Legal Document Processor Environment Configuration
+# Copy this file to /etc/legal-document-processor/environment and customize the values
+
+# =============================================================================
+# REQUIRED CONFIGURATION
+# =============================================================================
+
+# Directory to watch for new files (must exist and be readable)
+# Example: /home/user/Documents/scanned-docs
+LEGAL_DOC_PROCESSOR_WATCH_DIR=/path/to/watch/directory
+
+# OpenAI API key for document classification
+# Get your API key from: https://platform.openai.com/api-keys
+# Example: sk-proj-abc123def456ghi789jkl012mno345pqr678stu901vwx234yz
+LEGAL_DOC_PROCESSOR_OPENAI_API_KEY=sk-your-openai-api-key-here
+
+# =============================================================================
+# OPTIONAL CONFIGURATION
+# =============================================================================
+
+# Logging level - controls verbosity of log output
+# Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+# Default: INFO
+LEGAL_DOC_PROCESSOR_LOG_LEVEL=INFO
+
+# Temporary directory for processing files
+# Must be writable by the service user
+# Default: /tmp/legal_doc_processor
+LEGAL_DOC_PROCESSOR_TEMP_DIR=/tmp/legal_doc_processor
+
+# Number of retry attempts for API calls when they fail
+# Default: 3
+LEGAL_DOC_PROCESSOR_RETRY_ATTEMPTS=3
+
+# API request timeout in seconds
+# Default: 30
+LEGAL_DOC_PROCESSOR_API_TIMEOUT=30
+
+# =============================================================================
+# ADVANCED CONFIGURATION
+# =============================================================================
+
+# OpenAI model to use for document classification
+# Default: gpt-4o-mini (recommended for cost-effectiveness)
+# Alternative: gpt-4o (higher accuracy, higher cost)
+LEGAL_DOC_PROCESSOR_OPENAI_MODEL=gpt-4o-mini
+
+# Maximum file size to process (in MB)
+# Files larger than this will be skipped
+# Default: 50
+LEGAL_DOC_PROCESSOR_MAX_FILE_SIZE_MB=50
+
+# File processing timeout in seconds
+# How long to wait for a single file to be processed
+# Default: 300 (5 minutes)
+LEGAL_DOC_PROCESSOR_PROCESSING_TIMEOUT=300
+
+# =============================================================================
+# EXAMPLE CONFIGURATIONS
+# =============================================================================
+
+# Example for a law office with dedicated scan folder:
+# LEGAL_DOC_PROCESSOR_WATCH_DIR=/home/legal/scanned-documents
+# LEGAL_DOC_PROCESSOR_OPENAI_API_KEY=sk-proj-your-actual-key-here
+# LEGAL_DOC_PROCESSOR_LOG_LEVEL=INFO
+# LEGAL_DOC_PROCESSOR_TEMP_DIR=/var/tmp/legal-processor
+
+# Example for development/testing:
+# LEGAL_DOC_PROCESSOR_WATCH_DIR=/home/user/test-docs
+# LEGAL_DOC_PROCESSOR_OPENAI_API_KEY=sk-proj-your-test-key-here
+# LEGAL_DOC_PROCESSOR_LOG_LEVEL=DEBUG
+# LEGAL_DOC_PROCESSOR_TEMP_DIR=/tmp/legal-test
+
+# =============================================================================
+# SECURITY NOTES
+# =============================================================================
+
+# 1. This file contains sensitive information (API keys)
+# 2. Ensure proper file permissions: chmod 640 /etc/legal-document-processor/environment
+# 3. Ensure proper ownership: chown root:legal-processor /etc/legal-document-processor/environment
+# 4. Never commit this file to version control with real API keys
+# 5. Rotate API keys regularly for security
+# 6. Monitor API usage to detect unauthorized access
+
+# =============================================================================
+# TROUBLESHOOTING
+# =============================================================================
+
+# If the service fails to start, check:
+# 1. All required variables are set
+# 2. Watch directory exists and is readable
+# 3. API key is valid and has sufficient credits
+# 4. Temp directory is writable by the service user
+# 5. Check logs: sudo journalctl -u legal-document-processor -f
